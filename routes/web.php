@@ -39,7 +39,7 @@ Route::middleware('guest')->group(function () {
 });
 
 // Authenticated Logout route
-Route::any('/logout', [LoginController::class, 'logout'])->name('logout');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // 1. ADMIN PANEL ROUTE GROUP (Protected by 'auth' & 'role:admin')
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {

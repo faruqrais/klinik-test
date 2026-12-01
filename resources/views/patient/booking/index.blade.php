@@ -44,6 +44,17 @@
 </div>
 
 <!-- Main Form Wizard Container -->
+@if ($errors->any())
+    <div class="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm max-w-3xl">
+        <div class="font-bold mb-1">Pendaftaran booking gagal:</div>
+        <ul class="list-disc list-inside space-y-0.5">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden p-6 sm:p-8 max-w-3xl">
     <form id="booking-form" action="{{ route('patient.booking.store') }}" method="POST" class="flex flex-col gap-6">
         @csrf
@@ -98,6 +109,35 @@
              ============================================== -->
         <div id="step-panel-3" class="wizard-panel hidden flex flex-col gap-4">
             <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">Langkah 3: Tentukan Tanggal & Jam</h2>
+
+            <!-- Selected Doctor Schedule Info -->
+            <div id="step3-schedule-box" class="hidden p-4 bg-blue-50/80 border border-blue-200 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-start gap-3">
+                    <span class="p-2 rounded-lg bg-blue-600 text-white shrink-0">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </span>
+                    <div class="flex flex-col gap-0.5 text-xs text-blue-950">
+                        <span class="font-bold text-sm" id="step3-doctor-name"></span>
+                        <span>Jadwal Praktek: <strong id="step3-doctor-schedule" class="text-blue-700"></strong></span>
+                    </div>
+                </div>
+                <span id="step3-schedule-status" class="hidden self-start sm:self-center px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap"></span>
+            </div>
+
+            <!-- Inline Schedule Error Banner -->
+            <div id="step3-schedule-error" class="hidden p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3 text-red-800 shadow-sm">
+                <span class="p-1.5 rounded-lg bg-red-100 text-red-600 shrink-0">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </span>
+                <div class="flex flex-col gap-0.5 text-xs">
+                    <span class="font-bold text-red-900">Jadwal Kunjungan Tidak Sesuai</span>
+                    <span id="step3-schedule-error-text" class="leading-relaxed"></span>
+                </div>
+            </div>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Date input -->
@@ -144,7 +184,7 @@
                 <div class="flex justify-between border-b border-slate-100 pb-3">
                     <span class="font-semibold text-slate-400">Jadwal Kunjungan Anda</span>
                     <div class="text-right">
-                        <span id="summary-booking-datetime" class="font-bold text-slate-850"></span>
+                        <span id="summary-booking-datetime" class="font-bold text-slate-800"></span>
                     </div>
                 </div>
 
@@ -197,6 +237,34 @@
             </button>
         </div>
     </form>
+</div>
+
+<!-- Custom In-App Notification Modal (replaces browser alert) -->
+<div id="booking-alert-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="booking-alert-title">
+    <div class="booking-modal-card w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 flex flex-col gap-4">
+        <div class="flex items-start gap-3.5">
+            <span class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 shrink-0">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </span>
+            <div class="flex flex-col gap-1">
+                <h3 id="booking-alert-title" class="text-base font-bold text-slate-900">Perhatian</h3>
+                <p id="booking-alert-message" class="text-sm text-slate-600 leading-relaxed"></p>
+            </div>
+        </div>
+
+        <div id="booking-alert-schedule-box" class="hidden p-3.5 rounded-xl bg-blue-50 border border-blue-100 text-xs text-blue-900 flex flex-col gap-0.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Jadwal Praktek Tersedia</span>
+            <span id="booking-alert-schedule-text" class="font-semibold text-sm text-blue-950"></span>
+        </div>
+
+        <div class="flex items-center justify-end pt-2 border-t border-slate-100">
+            <button type="button" id="booking-alert-close-btn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm shadow-blue-200 transition">
+                Mengerti, Ubah Pilihan
+            </button>
+        </div>
+    </div>
 </div>
 @endsection
 

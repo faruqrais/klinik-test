@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class ProfileController extends Controller
 {
@@ -92,7 +93,8 @@ class ProfileController extends Controller
 
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage())->withInput();
+            Log::error('Failed to update patient profile', ['user_id' => $user->id, 'error' => $e->getMessage()]);
+            return back()->with('error', 'Terjadi kesalahan saat memperbarui profil. Silakan coba lagi.')->withInput();
         }
     }
 }

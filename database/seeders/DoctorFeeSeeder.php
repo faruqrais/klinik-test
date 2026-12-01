@@ -21,7 +21,7 @@ class DoctorFeeSeeder extends Seeder
         foreach ($doctors as $doctor) {
             $fee = 0;
             // Retrieve the specialization name from the relationship to avoid attribute collision
-            $specName = $doctor->specialization()->first()?->name ?? '';
+            $specName = $doctor->specializationCategory?->name ?? '';
 
             // Map based on specialization name or the doctor's specialization string field
             if (stripos($specName, 'Umum') !== false || stripos($doctor->specialization, 'Umum') !== false || stripos($doctor->specialization, 'Dalam') !== false) {

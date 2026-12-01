@@ -39,9 +39,20 @@ class LoginController extends Controller
 
         // Attempt login
         if (Auth::attempt($credentials, $remember)) {
-            $request->session()->regenerate();
-            
             $user = Auth::user();
+
+            // Block login if patient profile was soft-deleted / deactivated
+            if ($user->role === 'patient' && !$user->patient) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()->withErrors([
+                    'email' => 'Akun pasien Anda sedang dinonaktifkan. Silakan hubungi admin klinik.',
+                ])->onlyInput('email');
+            }
+
+            $request->session()->regenerate();
             return $this->redirectBasedOnRole($user)->with('success', 'Selamat datang kembali, ' . $user->name . '!');
         }
 

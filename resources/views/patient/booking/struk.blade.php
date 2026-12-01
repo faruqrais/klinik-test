@@ -118,7 +118,7 @@
                     <span class="font-semibold text-slate-800">
                         @php
                             $days = ['Sunday' => 'Minggu', 'Monday' => 'Senin', 'Tuesday' => 'Selasa', 'Wednesday' => 'Rabu', 'Thursday' => 'Kamis', 'Friday' => 'Jumat', 'Saturday' => 'Sabtu'];
-                            $months = ['Jan' => 'Jun', 'Feb' => 'Feb', 'Mar' => 'Mar', 'Apr' => 'Apr', 'May' => 'Mei', 'Jun' => 'Jun', 'Jul' => 'Jul', 'Aug' => 'Agu', 'Sep' => 'Sep', 'Oct' => 'Okt', 'Nov' => 'Nov', 'Dec' => 'Des'];
+                            $months = ['Jan' => 'Jan', 'Feb' => 'Feb', 'Mar' => 'Mar', 'Apr' => 'Apr', 'May' => 'Mei', 'Jun' => 'Jun', 'Jul' => 'Jul', 'Aug' => 'Agu', 'Sep' => 'Sep', 'Oct' => 'Okt', 'Nov' => 'Nov', 'Dec' => 'Des'];
                             
                             $carbonDate = \Carbon\Carbon::parse($booking->booking_date);
                             $dayName = $days[$carbonDate->format('l')] ?? $carbonDate->format('l');
@@ -173,8 +173,8 @@
         <div class="text-center text-xs text-slate-500 mt-6 leading-relaxed font-sans">
             <p>Harap tunjukkan bukti ini</p>
             <p>kepada petugas saat tiba di klinik</p>
-            <p class="mt-4 font-semibold text-slate-650">Terima kasih telah mempercayakan</p>
-            <p class="font-semibold text-slate-650">kesehatan Anda kepada SiKlinik 🙏</p>
+            <p class="mt-4 font-semibold text-slate-600">Terima kasih telah mempercayakan</p>
+            <p class="font-semibold text-slate-600">kesehatan Anda kepada SiKlinik 🙏</p>
         </div>
 
     </div>

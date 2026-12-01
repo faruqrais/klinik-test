@@ -50,9 +50,21 @@ class BookingManagementController extends Controller
         ]);
 
         $booking = Visit::findOrFail($id);
-        
+
         $oldStatus = $booking->status;
         $newStatus = $request->status;
+
+        // Enforce valid status transitions
+        $allowedTransitions = [
+            'menunggu' => ['dikonfirmasi', 'dibatalkan'],
+            'dikonfirmasi' => ['selesai', 'dibatalkan'],
+            'selesai' => [],
+            'dibatalkan' => [],
+        ];
+
+        if (!in_array($newStatus, $allowedTransitions[$oldStatus] ?? [], true)) {
+            return back()->with('error', 'Perubahan status dari "' . $oldStatus . '" ke "' . $newStatus . '" tidak diizinkan.');
+        }
 
         // Perform status update
         $booking->update([
@@ -76,6 +88,14 @@ class BookingManagementController extends Controller
     public function updatePaymentStatus($id)
     {
         $booking = Visit::findOrFail($id);
+
+        if ($booking->status === 'dibatalkan') {
+            return back()->with('error', 'Booking yang sudah dibatalkan tidak dapat ditandai sudah bayar.');
+        }
+
+        if ($booking->payment_status === 'sudah_bayar') {
+            return back()->with('error', 'Pembayaran untuk booking ini sudah dikonfirmasi sebelumnya.');
+        }
 
         // Update payment status
         $booking->update([

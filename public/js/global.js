@@ -42,4 +42,13 @@ document.addEventListener('DOMContentLoaded', () => {
             window.print();
         });
     }
+
+    // Confirm before submitting destructive/cancellation forms
+    document.querySelectorAll('.delete-form-confirm').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+            if (!window.confirm('Apakah Anda yakin ingin membatalkan booking kunjungan ini?')) {
+                e.preventDefault();
+            }
+        });
+    });
 });

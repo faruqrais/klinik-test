@@ -8,6 +8,7 @@ use App\Models\Patient;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class PatientController extends Controller
 {
@@ -59,7 +60,8 @@ class PatientController extends Controller
 
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->with('error', 'Gagal menambahkan data pasien: ' . $e->getMessage())->withInput();
+            Log::error('Failed to create patient', ['error' => $e->getMessage()]);
+            return back()->with('error', 'Gagal menambahkan data pasien. Silakan coba lagi.')->withInput();
         }
     }
 
@@ -120,7 +122,8 @@ class PatientController extends Controller
 
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->with('error', 'Gagal memperbarui data pasien: ' . $e->getMessage())->withInput();
+            Log::error('Failed to update patient', ['patient_id' => $patient->id, 'error' => $e->getMessage()]);
+            return back()->with('error', 'Gagal memperbarui data pasien. Silakan coba lagi.')->withInput();
         }
     }
 

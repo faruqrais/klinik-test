@@ -79,7 +79,7 @@
                              </td>
 
                              <!-- Total Cost -->
-                             <td class="px-6 py-4 whitespace-nowrap font-semibold text-slate-850">
+                             <td class="px-6 py-4 whitespace-nowrap font-semibold text-slate-800">
                                  @if($booking->total_fee)
                                      Rp {{ number_format($booking->total_fee, 0, ',', '.') }}
                                  @else
@@ -90,7 +90,7 @@
                              <!-- Payment Status -->
                              <td class="px-6 py-4 whitespace-nowrap">
                                  @if($booking->payment_status === 'sudah_bayar')
-                                     <span class="px-2.5 py-0.5 rounded-full bg-green-150 text-green-800 text-xs font-bold capitalize">Sudah Bayar</span>
+                                     <span class="px-2.5 py-0.5 rounded-full bg-green-100 text-green-800 text-xs font-bold capitalize">Sudah Bayar</span>
                                  @else
                                      <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 text-xs font-bold capitalize">Belum Bayar</span>
                                  @endif

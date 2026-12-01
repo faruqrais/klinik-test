@@ -110,7 +110,7 @@
                              </td>
 
                              <!-- Total Cost -->
-                             <td class="px-6 py-4 whitespace-nowrap font-semibold text-slate-850">
+                             <td class="px-6 py-4 whitespace-nowrap font-semibold text-slate-800">
                                  @if($booking->total_fee)
                                      Rp {{ number_format($booking->total_fee, 0, ',', '.') }}
                                  @else
@@ -176,7 +176,7 @@
                                      @endif
 
                                      <!-- Confirm Payment Action -->
-                                     @if($booking->booking_code && $booking->payment_status !== 'sudah_bayar')
+                                     @if($booking->booking_code && $booking->status !== 'dibatalkan' && $booking->payment_status !== 'sudah_bayar')
                                          <form action="{{ route('admin.bookings.update_payment', $booking->id) }}" method="POST" class="inline">
                                              @csrf
                                              @method('PATCH')
@@ -186,7 +186,7 @@
                                          </form>
                                      @endif
 
-                                     @if($booking->status !== 'menunggu' && $booking->status !== 'dikonfirmasi' && (!$booking->booking_code || $booking->payment_status === 'sudah_bayar'))
+                                     @if(!in_array($booking->status, ['menunggu', 'dikonfirmasi']) && (!$booking->booking_code || $booking->status === 'dibatalkan' || $booking->payment_status === 'sudah_bayar'))
                                          <span class="text-xs text-slate-400 font-semibold">-</span>
                                      @endif
                                  </div>
